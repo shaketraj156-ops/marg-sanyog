@@ -5,6 +5,7 @@ import { api } from '../api'
 import { ApiError } from '../api/client'
 import type { DemoStatus } from '../api/types'
 import { useAuth } from '../auth/AuthContext'
+import { BrandMark } from '../components/BrandMark'
 import { Field } from '../components/ui'
 import { describeError } from '../lib/errors'
 import { clearIntroFlag, markIntroPending } from '../lib/intro'
@@ -94,9 +95,7 @@ export function LoginPage() {
 
         <div className="login-hero-top">
           <div className="brand login-brand-light">
-            <span className="brand-mark" aria-hidden="true">
-              //
-            </span>
+            <BrandMark />
             <span>MARG SANYOG</span>
           </div>
           <span className="login-pill">Simulation</span>
@@ -172,9 +171,7 @@ export function LoginPage() {
         <div className="login-card">
           <div className="login-mobile-brand">
             <div className="brand brand-large">
-              <span className="brand-mark" aria-hidden="true">
-                //
-              </span>
+              <BrandMark />
               <span>MARG SANYOG</span>
             </div>
             <span className="login-pill login-pill-dark">Simulation</span>

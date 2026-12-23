@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../auth/AuthContext'
+import { BrandMark } from '../../components/BrandMark'
 import { canAnimate, stepForProgress } from '../../lib/home'
 import { FEATURES, INTRO, RESULTS, STEPS } from './content'
 import { HeroScene } from './scene/HeroScene'
@@ -40,9 +41,7 @@ export function HomePage() {
     <div className="home" ref={rootRef}>
       <header className="home-nav">
         <div className="home-brand">
-          <span className="home-mark" aria-hidden="true">
-            //
-          </span>
+          <BrandMark className="home-mark" />
           MARG SANYOG
         </div>
         <nav className="home-links" aria-label="Page sections">

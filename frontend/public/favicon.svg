@@ -1,1 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b2f5b"/><text x="32" y="44" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="800" text-anchor="middle" fill="#f2a900">//</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <g transform="translate(8 7) scale(0.175)">
+    <path
+      d="M32 33C32 108 66 132 102 154C127 170 137 182 137 210V250M242 33C242 108 208 132 172 154C147 170 137 182 137 210V250"
+      fill="none"
+      stroke="#1d4ed8"
+      stroke-width="26"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <line
+      x1="137"
+      y1="33"
+      x2="137"
+      y2="197"
+      stroke="#f97316"
+      stroke-width="26"
+      stroke-linecap="round"
+    />
+  </g>
+</svg>

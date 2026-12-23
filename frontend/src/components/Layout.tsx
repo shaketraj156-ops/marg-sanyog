@@ -4,6 +4,7 @@ import { useAuth } from '../auth/AuthContext'
 import { backgroundSupported, backgroundWanted, saveBackgroundWanted } from '../lib/background'
 import { clearIntroFlag, shouldPlayIntro } from '../lib/intro'
 import { roleLabel } from '../lib/permissions'
+import { BrandMark } from './BrandMark'
 import { Loading } from './ui'
 
 // The 3D welcome (and three.js with it) is only fetched when it is about to play.
@@ -54,9 +55,7 @@ function Layout() {
       )}
       <header className="topbar">
         <Link className="brand" to="/" title="Back to the homepage">
-          <span className="brand-mark" aria-hidden="true">
-            //
-          </span>
+          <BrandMark />
           MARG SANYOG
         </Link>
         <nav className="nav" aria-label="Main">
