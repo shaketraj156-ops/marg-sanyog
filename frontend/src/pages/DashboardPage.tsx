@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Bar, BarChart, CartesianGrid, Cell, LabelList, ResponsiveContainer, XAxis, YAxis } from 'recharts'
+import { Bar, BarChart, CartesianGrid, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { api } from '../api'
 import type { BlockRequest, Plan, RequestStatus } from '../api/types'
 import { REQUEST_STATUSES } from '../api/types'
@@ -172,14 +172,24 @@ export function DashboardPage() {
             <div className="chart" role="img" aria-label="Requests by status">
               <ResponsiveContainer width="100%" height={260}>
                 <BarChart data={statusData} layout="vertical" margin={{ top: 4, right: 36, left: 8, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                  <XAxis type="number" allowDecimals={false} tick={{ fontSize: 14 }} />
-                  <YAxis type="category" dataKey="status" width={92} tick={{ fontSize: 15 }} />
-                  <Bar dataKey="count" radius={[0, 4, 4, 0]} isAnimationActive={false}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" horizontal={false} />
+                  <XAxis type="number" allowDecimals={false} tick={{ fontSize: 13, fill: '#64748b' }} axisLine={false} tickLine={false} />
+                  <YAxis type="category" dataKey="status" width={94} tick={{ fontSize: 14, fill: '#334155', fontWeight: 600 }} axisLine={false} tickLine={false} />
+                  <Tooltip
+                    cursor={{ fill: 'rgba(29, 78, 216, 0.05)' }}
+                    contentStyle={{
+                      fontSize: 14,
+                      borderRadius: 12,
+                      border: '1px solid #e2e8f0',
+                      boxShadow: '0 12px 28px rgba(11, 47, 91, 0.14)',
+                      padding: '8px 12px',
+                    }}
+                  />
+                  <Bar dataKey="count" radius={[0, 6, 6, 0]} maxBarSize={26} isAnimationActive={false}>
                     {statusData.map((row) => (
                       <Cell key={row.status} fill={STATUS_COLORS[row.status]} />
                     ))}
-                    <LabelList dataKey="count" position="right" style={{ fontSize: 15, fontWeight: 600 }} />
+                    <LabelList dataKey="count" position="right" style={{ fontSize: 14, fontWeight: 700, fill: '#334155' }} />
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>
