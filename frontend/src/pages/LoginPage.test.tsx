@@ -159,6 +159,16 @@ describe('the one-click demo', () => {
     expect(screen.getByRole('button', { name: 'Sign in' })).toBeInTheDocument()
   })
 
+  it('retries a transient failure and shows the demo button once the server wakes up', async () => {
+    mocks.demoStatus
+      .mockRejectedValueOnce(new ApiError(0, 'network_error', 'Cannot reach the server.'))
+      .mockResolvedValueOnce({ enabled: true, email: 'viewer@blockplanner.test' })
+    app()
+    expect(await screen.findByText(/Waking up the server/)).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: /Try the demo/ }, { timeout: 5000 })).toBeInTheDocument()
+    expect(mocks.demoStatus).toHaveBeenCalledTimes(2)
+  })
+
   it('is offered when the server has it, and the account list is hidden', async () => {
     mocks.demoStatus.mockResolvedValue({ enabled: true, email: 'viewer@blockplanner.test' })
     app()

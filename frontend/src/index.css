@@ -1835,6 +1835,10 @@ input:disabled {
   height: 1px;
   background: #e1e7f0;
 }
+.login-waking {
+  margin: -6px 0 14px;
+  font-size: 0.86rem;
+}
 
 /* ---------- subtle scrollbars ---------- */
 .table-card,

@@ -31,21 +31,40 @@ export function LoginPage() {
   const [showPassword, setShowPassword] = useState(false)
   const [capsLock, setCapsLock] = useState(false)
   const [demo, setDemo] = useState<DemoStatus | null>(null)
+  const [demoRetrying, setDemoRetrying] = useState(false)
 
-  // Ask the server whether it offers the one-click, read-only demo. If it does not (or cannot be
-  // reached), the page simply shows the normal form.
+  // Ask the server whether it offers the one-click, read-only demo. Free-tier hosts (such as
+  // Render) can sleep when idle, so retry transient network/5xx failures in the background.
   useEffect(() => {
+    const delays = [3000, 6000, 10000]
     let cancelled = false
-    void (async () => {
+    let timer: ReturnType<typeof setTimeout> | undefined
+
+    const check = async (attempt: number) => {
       try {
         const status = await api.demoStatus()
-        if (!cancelled) setDemo(status)
-      } catch {
-        // the demo button is optional
+        if (!cancelled) {
+          setDemo(status)
+          setDemoRetrying(false)
+        }
+      } catch (e) {
+        if (cancelled) return
+        const transient = !(e instanceof ApiError) || e.status === 0 || e.status >= 500
+        if (transient && attempt < delays.length) {
+          setDemoRetrying(true)
+          timer = setTimeout(() => {
+            void check(attempt + 1)
+          }, delays[attempt])
+        } else {
+          setDemoRetrying(false)
+        }
       }
-    })()
+    }
+
+    void check(0)
     return () => {
       cancelled = true
+      if (timer !== undefined) clearTimeout(timer)
     }
   }, [])
 
@@ -180,7 +199,7 @@ export function LoginPage() {
           <h1 className="login-title">Welcome back</h1>
           <p className="muted login-lead">Sign in to plan, review and publish railway blocks.</p>
 
-          {demo?.enabled && (
+          {demo?.enabled ? (
             <>
               <div className="demo-box">
                 <div className="demo-box-copy">
@@ -195,6 +214,12 @@ export function LoginPage() {
                 <span>or sign in with your account</span>
               </div>
             </>
+          ) : (
+            demoRetrying && (
+              <p className="muted login-waking" role="status">
+                Waking up the server to check one-click demo access...
+              </p>
+            )
           )}
 
           <form onSubmit={submit} noValidate>

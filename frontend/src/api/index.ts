@@ -53,7 +53,7 @@ export const api = {
     tokens.set(pair.access_token, pair.refresh_token)
     return pair
   },
-  demoStatus: () => client.get<DemoStatus>(`${V1}/auth/demo`),
+  demoStatus: () => client.request<DemoStatus>('GET', `${V1}/auth/demo`, { auth: false }),
   me: () => client.get<User>(`${V1}/me`),
 
   // reference data
